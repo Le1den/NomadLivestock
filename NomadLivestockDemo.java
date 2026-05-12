@@ -1,138 +1,94 @@
 import java.util.ArrayList;
 
-// 1. Abstract Klass: Mal (Livestock)
-// Bugdend baidag niitleg shinjuudiig end todorkhoilno [cite: 12, 17]
+// 1. Abstract Class: Livestock (Maliin eronkhii class)
 abstract class Livestock {
-    protected String name; // Ner [cite: 18]
-    protected int age;    // Nas [cite: 18]
+    protected String name;
+    protected int age;
 
-    // Konstruktor: 'this' ashiglan utga onooh [cite: 19, 56]
     public Livestock(String name, int age) {
         this.name = name;
         this.age = age;
     }
 
-    // Abstract arga: Mal bur ooroor duugarna [cite: 20, 59]
+    // Abstract method: Mal bur ooroor duugarna
     abstract String makeSound();
 
-    // Engiin arga: Belchikh [cite: 21, 60]
+    // Base method: Eronkhii uildel
     void graze() {
-        System.out.println(this.name + " talbaid belchine.");
+        System.out.println(name + " belchij baina.");
     }
 
-    // Argiin dahin todorkhoilolt (Overloading): Idshnii turliig zaakh [cite: 22, 63]
+    // Overloading: Idshnii turliig zaakh
     void graze(String food) {
-        System.out.println(this.name + " " + food + "-yg songon belchine.");
+        System.out.println(name + " " + food + " idej baina.");
     }
 }
 
-// 2. Interface: Ajliin Uureg (WorkRole)
-// Teever bolon unalgiin uurgiig todorkhoilno [cite: 13, 24]
-interface WorkRole {
-    String performTask(); // [cite: 25, 69]
+// 2. Interface: Workable (Ajil hiih chadvar)
+interface Workable {
+    String performTask();
 }
 
-// 3. Todorkhoi Klassuud (Inheritance) [cite: 26]
-
-// Mori: Livestock-oos ovlon, WorkRole-yg kheregjүүлne [cite: 27, 72]
-class Horse extends Livestock implements WorkRole {
-    public Horse(String name, int age) {
-        super(name, age); // 'super' ashiglan etseg klassiin konstruktoryg duudakh [cite: 31, 74]
-    }
+// 3. Inheritance: Udamshil
+class Horse extends Livestock implements Workable {
+    public Horse(String name, int age) { super(name, age); }
 
     @Override
-    String makeSound() { return "Yantsgaana!"; } // [cite: 30, 78]
+    String makeSound() { return "Yantsgaana!"; }
 
     @Override
-    public String performTask() {
-        return "Mori talbaid unalgad kheregleegdene."; // [cite: 29, 82]
-    }
+    public String performTask() { return "Unalgad kheregleegdene."; }
 }
 
-// Khoni: Zovkhon Livestock-oos ovlono [cite: 32, 86]
+class Camel extends Livestock implements Workable {
+    public Camel(String name, int age) { super(name, age); }
+
+    @Override
+    String makeSound() { return "Builna!"; }
+
+    @Override
+    public String performTask() { return "Teevert yavna."; }
+}
+
 class Sheep extends Livestock {
-    public Sheep(String name, int age) {
-        super(name, age);
-    }
+    public Sheep(String name, int age) { super(name, age); }
 
     @Override
-    String makeSound() { return "Maa!"; } // [cite: 34, 92]
+    String makeSound() { return "Maa!"; }
 }
 
-// Temee: Goviin teevert kheregleegdene [cite: 35, 96]
-class Camel extends Livestock implements WorkRole {
-    public Camel(String name, int age) {
-        super(name, age);
-    }
-
-    @Override
-    String makeSound() { return "Builna!"; } // [cite: 38, 102]
-
-    @Override
-    public String performTask() {
-        return "Temee goviin teevert kheregleegdene."; // [cite: 37, 106]
-    }
-}
-
-// Urgutgol: Yamaa klass (Goat) 
-class Goat extends Livestock {
-    public Goat(String name, int age) {
-        super(name, age);
-    }
-
-    @Override
-    String makeSound() { return "Mee!"; }
-    
-    // Adilkhan nertei bolovch parameter oor (Overloading) 
-    public String makeSound(int volume) {
-        if (volume > 5) return "MEEE! (Changa)";
-        return "mee.. (Ayarkhan)";
-    }
-}
-
-// 4. Sureg Klass: Polimorfizm kharuulakh (Herd) [cite: 15, 40]
+// 4. Herd Class: Polimorfizm kharuulakh
 class Herd {
-    private ArrayList<Livestock> livestockList = new ArrayList<>(); // [cite: 41, 111]
+    private ArrayList<Livestock> list = new ArrayList<>();
 
     public void addAnimal(Livestock animal) {
-        livestockList.add(animal); // [cite: 41, 113]
+        list.add(animal);
     }
 
-    public void dailyRoutine() {
-        System.out.println("=== Udur tutmiin ajil ekhellee ===");
-        for (Livestock animal : livestockList) {
-            // Polimorfizm: animal bur ooroor duugarna [cite: 42, 117]
-            System.out.println("Mal: " + animal.name + " | Duu: " + animal.makeSound());
+    public void startRoutine() {
+        System.out.println("=== Khotoonii ajil ekhellee ===");
+        for (Livestock animal : list) {
+            System.out.print(animal.name + ": " + animal.makeSound());
             
-            // Instanceof bolon Casting: Ajil khiideg eseekhiig shalgakh [cite: 43, 118]
-            if (animal instanceof WorkRole) {
-                WorkRole worker = (WorkRole) animal; // Casting [cite: 119]
-                System.out.println("-> Uureg: " + worker.performTask());
+            // Casting: Ajil hiideg eseekhiig shalgakh
+            if (animal instanceof Workable) {
+                Workable worker = (Workable) animal;
+                System.out.print(" | Ajil: " + worker.performTask());
             }
-            animal.graze(); // [cite: 139]
-            System.out.println("----------------------------------");
+            System.out.println();
         }
     }
 }
 
-// 5. Main Arga: Programmiig ajilluulakh [cite: 44, 125]
+// 5. Main Class
 public class NomadLivestockDemo {
     public static void main(String[] args) {
         Herd myHerd = new Herd();
-
-        // Objectuud uusgekh [cite: 46, 128]
-        myHerd.addAnimal(new Horse("Sharga", 4));
-        myHerd.addAnimal(new Sheep("Khalzan", 2));
-        myHerd.addAnimal(new Camel("Khuren", 6));
-        myHerd.addAnimal(new Goat("Tsagaan", 3));
-
-        // Polimorfizm turshikh [cite: 48, 131]
-        myHerd.dailyRoutine();
         
-        // Overloading turshikh
-        System.out.println("\n=== Overloading Turshilt ===");
-        Goat tsetsegee = new Goat("Tsetsegee", 1);
-        tsetsegee.graze("Ereentsel ovs"); // graze(String food) duudaj baina
-        System.out.println("Yamaanii duu: " + tsetsegee.makeSound(8)); // makeSound(int volume)
+        myHerd.addAnimal(new Horse("Sharga", 4));
+        myHerd.addAnimal(new Camel("Khuren", 6));
+        myHerd.addAnimal(new Sheep("Khalzan", 2));
+
+        myHerd.startRoutine();
     }
 }
